@@ -6,12 +6,14 @@ public class Paddle : IEntity
     private int[] paddleSize;
     private IController controller;
 
-    public Paddle(Table table, int xposition, int[] paddleSize)
+    public Paddle(Table table, int xposition, int[] paddleSize, IController controller)
     {
         this.xposition = xposition;
         this.paddleSize = paddleSize;
+        this.controller = controller;
         this.yposition = table.width / 2;
         paddleSize[0] = yposition;
+        
 
         for(int i = 1; i < paddleSize.Length; i++)
         {

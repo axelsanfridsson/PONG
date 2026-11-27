@@ -1,4 +1,4 @@
-interface IController
+public interface IController
 {
     public int GetDirection();
 }

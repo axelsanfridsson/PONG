@@ -2,11 +2,11 @@ public class AIController : IController
 {
     public int GetDirection()
     {
-        if ()
+        if (true)
         {
             return -1;
         }
-        else if ()
+        else if (false)
         {
             return 1;
         }

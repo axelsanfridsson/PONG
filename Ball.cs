@@ -21,8 +21,8 @@ public class Ball : IEntity
 
     public void Update()
     {
-        xposition += (xdirection * speed);
-        yposition += (ydirection * speed);
+        xposition += xdirection * speed;
+        yposition += ydirection * speed;
 
         Bounce(table);
     }
@@ -36,17 +36,39 @@ public class Ball : IEntity
 
     public void Bounce(Table table)
     {
-        // Top and bottom walls
         if (yposition <= 0 || yposition >= table.height - 1)
         {
             ydirection *= -1;
         }
 
-        // Paddle collisions
         if (paddle1.CheckCollision(xposition, yposition) ||
             paddle2.CheckCollision(xposition, yposition))
         {
             xdirection *= -1;
         }
+    }
+
+    public int CheckGoal(Table table)
+    {
+        if (xposition < 0)
+        {
+            return 2;
+        }
+
+        if (xposition >= table.width)
+        {
+            return 1;
+        }
+
+        return 0;
+    }
+
+    public void Reset(Table table)
+    {
+        xposition = table.width / 2;
+        yposition = table.height / 2;
+
+        xdirection *= -1;
+        ydirection = 1;
     }
 }
