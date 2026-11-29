@@ -11,7 +11,7 @@ public class Paddle : IEntity
         this.xposition = xposition;
         this.paddleSize = paddleSize;
         this.controller = controller;
-        this.yposition = table.width / 2;
+        this.yposition = table.height / 2;
         paddleSize[0] = yposition;
         
 
