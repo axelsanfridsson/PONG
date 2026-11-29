@@ -13,11 +13,25 @@ public class Score
         {
             player2Score++;
         }
+
+        if(player1Score == 11 || player2Score == 11)
+        {
+            Console.SetCursorPosition(0, 0);
+            if(player1Score >= 10)
+            {
+                Console.WriteLine("Player 1 wins!");
+            }
+            else
+            {
+                Console.WriteLine("Player 2 wins!");
+            }
+            Environment.Exit(0);
+        }
     }
 
     public void Render()
     {
         Console.SetCursorPosition(0, 0);
-        Console.Write($"Player 1: {player1Score} | Player 2: {player2Score}");
+        Console.WriteLine($"Player 1: {player1Score} | Player 2: {player2Score}");
     }
 }

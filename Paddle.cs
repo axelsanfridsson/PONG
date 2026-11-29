@@ -5,6 +5,7 @@ public class Paddle : IEntity
     private int yposition;
     private int[] paddleSize;
     private IController controller;
+    private int[] previousPositions;
 
     public Paddle(Table table, int xposition, int[] paddleSize, IController controller)
     {
@@ -13,11 +14,17 @@ public class Paddle : IEntity
         this.controller = controller;
         this.yposition = table.height / 2;
         paddleSize[0] = yposition;
-        
 
         for(int i = 1; i < paddleSize.Length; i++)
         {
-            paddleSize[i]++;
+            paddleSize[i] = paddleSize[i - 1] + 1;
+        }
+
+        previousPositions = new int[paddleSize.Length];
+
+        for(int i = 0; i < previousPositions.Length; i++)
+        {
+            previousPositions[i] = paddleSize[i];
         }
     }
 
@@ -58,10 +65,21 @@ public class Paddle : IEntity
 
     public void Render(Table table)
     {
+        foreach(int position in previousPositions)
+        {
+            Console.SetCursorPosition(xposition, position);
+            Console.Write(" ");
+        }
+        
         foreach(int position in paddleSize)
         {
             Console.SetCursorPosition(xposition, position);
             Console.Write("|");
+        }
+
+        for(int i = 0; i < paddleSize.Length; i++)
+        {
+            previousPositions[i] = paddleSize[i];
         }
     }
 }

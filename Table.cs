@@ -19,8 +19,6 @@ public class Table
 
                 if (y == 0 || y == height - 1)
                     Console.Write("-");
-                else
-                  Console.Write(" ");
             }
         }
     }

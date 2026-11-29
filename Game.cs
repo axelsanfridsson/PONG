@@ -17,12 +17,9 @@ public class Game
     {
         while (true)
         {
-            Console.Clear();
-
             foreach (IEntity obj in entities)
             {
                 obj.Update();
-                obj.Render(table);
             }
 
             int scorer = ball.CheckGoal(table);
@@ -32,7 +29,12 @@ public class Game
                 score.AddPoint(scorer);
                 ball.Reset(table);
             }
+            foreach (IEntity obj in entities)
+            {
+                obj.Render(table);
+            }
 
+            score.Render();
             Thread.Sleep(50);
         }
     }

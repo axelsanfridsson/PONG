@@ -9,6 +9,8 @@ public class Ball : IEntity
     private Paddle paddle1;
     private Paddle paddle2;
     private Table table;
+    private int previousx;
+    private int previousy;
 
     public Ball(Table table, Paddle paddle1, Paddle paddle2)
     {
@@ -17,6 +19,8 @@ public class Ball : IEntity
         this.paddle1 = paddle1;
         this.paddle2 = paddle2;
         this.table = table;
+        this.previousx = xposition;
+        this.previousy = yposition;
     }
 
     public void Update()
@@ -29,9 +33,16 @@ public class Ball : IEntity
 
     public void Render(Table table)
     {
-        Console.SetCursorPosition(xposition, yposition);
-        Console.Write("O");
-        Console.SetCursorPosition(0, table.height);
+        if (xposition >= 0 && xposition < table.width &&
+            yposition > 0 && yposition < table.height - 1)
+        {
+            Console.SetCursorPosition(previousx, previousy);
+            Console.Write(" ");
+            Console.SetCursorPosition(xposition, yposition);
+            Console.Write("O");
+            previousx = xposition;
+            previousy = yposition;
+        }
     }
 
     public void Bounce(Table table)
