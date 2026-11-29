@@ -29,9 +29,11 @@ public class Score
         }
     }
 
-    public void Render()
+    public void Render(Table table)
     {
-        Console.SetCursorPosition(0, 0);
-        Console.WriteLine($"Player 1: {player1Score} | Player 2: {player2Score}");
+        string scoreText = $"Player 1: {player1Score} | Player 2: {player2Score}";
+        int textStartPosition = (table.width - scoreText.Length) / 2;
+        Console.SetCursorPosition(textStartPosition, 1);
+        Console.Write(scoreText);
     }
 }

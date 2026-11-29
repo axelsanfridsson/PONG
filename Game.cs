@@ -34,7 +34,7 @@ public class Game
                 obj.Render(table);
             }
 
-            score.Render();
+            score.Render(table);
             Thread.Sleep(50);
         }
     }

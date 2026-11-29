@@ -6,12 +6,14 @@ public class Paddle : IEntity
     private int[] paddleSize;
     private IController controller;
     private int[] previousPositions;
+    private Table table;
 
     public Paddle(Table table, int xposition, int[] paddleSize, IController controller)
     {
         this.xposition = xposition;
         this.paddleSize = paddleSize;
         this.controller = controller;
+        this.table = table;
         this.yposition = table.height / 2;
         paddleSize[0] = yposition;
 
@@ -31,7 +33,7 @@ public class Paddle : IEntity
     public void Update()
     {
         int direction = controller.GetDirection();
-        if (direction == -1)
+        if (direction == -1 && yposition > 1)
         {
             yposition--;
 
@@ -40,7 +42,7 @@ public class Paddle : IEntity
                 paddleSize[i]--;
             }
         }
-        else if (direction == 1)
+        else if (direction == 1 && yposition + paddleSize.Length < table.height - 1)
         {
             yposition++;
 
