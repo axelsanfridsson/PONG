@@ -10,13 +10,8 @@ public class InputController : IController
         this.downKey = downKey;
     }
 
-    public int GetDirection()
+    public int GetDirection(ConsoleKey? key)
     {
-        if (!Console.KeyAvailable)
-            return 0;
-
-        ConsoleKey key = Console.ReadKey(true).Key;
-
         if (key == upKey)
             return -1;
 

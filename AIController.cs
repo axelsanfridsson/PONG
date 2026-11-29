@@ -2,7 +2,7 @@ public class AIController : IController
 {
     private Random random = new Random();
 
-    public int GetDirection()
+    public int GetDirection(ConsoleKey? key)
     {
         int randomNumber = random.Next(3);
 

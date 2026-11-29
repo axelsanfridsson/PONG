@@ -30,9 +30,9 @@ public class Paddle : IEntity
         }
     }
 
-    public void Update()
+    public void Update(ConsoleKey? key)
     {
-        int direction = controller.GetDirection();
+        int direction = controller.GetDirection(key);
         if (direction == -1 && yposition > 1)
         {
             yposition--;
@@ -82,6 +82,16 @@ public class Paddle : IEntity
         for(int i = 0; i < paddleSize.Length; i++)
         {
             previousPositions[i] = paddleSize[i];
+        }
+    }
+
+    public void SizeDown()
+    {
+        if (paddleSize.Length > 1)
+        {
+            int[] newSize = new int[paddleSize.Length - 1];
+            Array.Copy(paddleSize, newSize, newSize.Length);
+            paddleSize = newSize;
         }
     }
 }

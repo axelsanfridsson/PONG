@@ -14,10 +14,11 @@ public class Menu
         Ball ball = new Ball(table, paddle1, paddle2);
         IEntity[] entities = { ball, paddle1, paddle2 };
         Score score = new Score();
+        IEffect[] effects = { new SizeDownEffect(paddle1), new SizeDownEffect(paddle2), new SpeedUpEffect(ball) };
 
         Console.Clear();
         table.Render();
-        new Game(entities, table, score, ball).Run();
+        new Game(entities, table, score, ball, effects).Run();
     }
 
     private IController? SelectSecondPlayerController()

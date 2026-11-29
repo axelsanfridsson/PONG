@@ -23,12 +23,14 @@ public class Ball : IEntity
         this.previousy = yposition;
     }
 
-    public void Update()
+    public void Update(ConsoleKey? key)
     {
-        xposition += xdirection * speed;
-        yposition += ydirection * speed;
-
-        Bounce(table);
+        for (int step = 0; step < speed; step++)
+        {
+            xposition += xdirection;
+            yposition += ydirection;
+            Bounce(table);
+        }
     }
 
     public void Render(Table table)
@@ -81,5 +83,10 @@ public class Ball : IEntity
 
         xdirection *= -1;
         ydirection = 1;
+    }
+
+    public void SpeedUp()
+    {
+        speed++;
     }
 }

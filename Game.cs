@@ -4,22 +4,30 @@ public class Game
     private Table table;
     private Score score;
     private Ball ball;
+    private IEffect[] effect;
+    private Random random = new Random();
 
-    public Game(IEntity[] entities, Table table, Score score, Ball ball)
+    public Game(IEntity[] entities, Table table, Score score, Ball ball, IEffect[] effect)
     {
         this.entities = entities;
         this.table = table;
         this.ball = ball;
         this.score = score;
+        this.effect = effect;
     }
 
     public void Run()
     {
         while (true)
         {
+            ConsoleKey? key = null;
+            if (Console.KeyAvailable)
+            {
+                key = Console.ReadKey(true).Key;
+            }
             foreach (IEntity obj in entities)
             {
-                obj.Update();
+                obj.Update(key);
             }
 
             int scorer = ball.CheckGoal(table);
@@ -33,7 +41,14 @@ public class Game
             {
                 obj.Render(table);
             }
-
+                foreach (IEffect e in effect)
+                {
+                    if (random.Next(5000) == 0)
+                    {
+                        e.ApplyEffect();
+                    }
+                }
+            
             score.Render(table);
             Thread.Sleep(50);
         }
